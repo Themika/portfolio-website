@@ -342,3 +342,6 @@ h1 em, .contact-inner em { color: var(--accent); font-style: normal; }
 .crop-frame[hidden], .crop-controls[hidden] { display: none; }
 .project-form input[type="checkbox"] { width: auto; }
 .button[hidden] { display: none; }
+
+
+
