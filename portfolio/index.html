@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Themika Weerasuriya is a mechatronics engineer focused on mechanical design, embedded systems, electronics, and automation.">
+    <title>Themika Weerasuriya | Mechatronic Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Themika Weerasuriya home"><span class="brand-mark">TW</span><span>Themika Weerasuriya</span></a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="#work">Projects</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle theme"><span aria-hidden="true">◐</span></button>
+        <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-shell" id="top">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Mechatronics engineering</p>
+          <h1>Themika <em>Weerasuriya</em></h1>
+          <p class="hero-intro">I’m Themika, a mechatronics engineering student who likes learning how things work by building them. In my own time I make games in Godot, and I’m working toward building my own microcontroller calculator.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">View projects <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#contact">Contact <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="availability"><span class="status-dot"></span><span data-availability>Seeking robotics and aerospace engineering roles</span></div>
+        </div>
+        <div class="hero-art reveal reveal-delay"><!-- photo --><img class="hero-photo" src="assets/projects/profile-543c075a.jpg" alt="Themika Weerasuriya" data-crop="35.2,26.9,1" style="object-position: 35.2% 26.9%; transform-origin: 35.2% 26.9%; transform: scale(1);"><!-- /photo --></div>
+      </section>
+
+      <section class="section-shell work-section" id="work">
+        <div class="section-heading reveal"><div><h2>Projects</h2></div><div class="section-heading-actions"></div></div>
+        <div class="filter-bar" data-filter-bar role="group" aria-label="Filter projects"></div>
+        <div class="project-grid" data-projects></div>
+      </section>
+
+      <section class="experience-band" id="experience">
+        <div class="section-shell experience-layout">
+          <div class="section-heading reveal"><div><h2>Experience</h2></div><div class="experience-heading-actions"></div></div>
+          <div class="timeline reveal" data-experience></div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="section-shell contact-inner"><h2>Contact</h2><p>Available for engineering roles and project inquiries.</p><div class="contact-actions"><a class="button button-light" href="mailto:themikaweerasuriya@gmail.com">Send email <span aria-hidden="true">↗</span></a><button class="copy-button" type="button" data-copy-email data-email="themikaweerasuriya@gmail.com">themikaweerasuriya@gmail.com <span aria-hidden="true">⧉</span></button></div></div>
+      </section>
+    </main>
+    <footer class="section-shell site-footer"><span>© Themika Weerasuriya</span><a href="#top">Back to top ↑</a></footer>
+
+    <div class="project-modal" data-project-modal aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close></div>
+      <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" data-modal-close aria-label="Close project details">×</button>
+        <div class="modal-visual" data-modal-visual></div>
+        <div class="modal-content">
+          <p class="project-label" data-modal-label></p>
+          <div class="modal-heading"><h2 id="modal-title" data-modal-title></h2><span class="project-year" data-modal-year></span></div>
+          <p class="modal-description" data-modal-description></p>
+          <div class="tag-list" data-modal-tags></div>
+          <div class="resource-links" data-modal-resources></div>
+          <div class="project-pdf" data-modal-pdf></div>
+          <a class="button modal-link" data-modal-link href="#" target="_blank" rel="noreferrer">Open project link <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

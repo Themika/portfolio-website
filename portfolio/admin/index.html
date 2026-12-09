@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Portfolio editor (local)</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+      .admin { width: min(1050px, calc(100% - 32px)); margin: 24px auto; background: var(--surface); }
+      .editor-header { flex-wrap: wrap; gap: 16px; }
+      .import-label { display: inline-block; margin-top: 8px; }
+      .toast { z-index: 40; }
+    </style>
+  </head>
+  <body>
+    <main class="admin" data-admin inert>
+        <div class="editor-header"><div><p class="eyebrow">Portfolio editor</p><h2 id="editor-title">Manage projects</h2><p class="editor-helper">Saves go straight into the site files. Commit and deploy to publish.<br><label class="import-label">Import from old browser editor <input type="file" accept="application/json,.json" data-import></label></p></div><div class="editor-header-actions"><button class="button button-small" type="button" data-new-project>New project <span aria-hidden="true">+</span></button><div class="editor-tabs"><button class="editor-tab is-active" type="button" data-editor-tab="projects">Projects</button><button class="editor-tab" type="button" data-editor-tab="experience">Experience</button></div><a class="text-link" href="/" target="_blank">Preview site <span aria-hidden="true">↗</span></a></div></div>
+        <div class="editor-panel is-active" data-editor-panel="projects">
+        <div class="editor-layout">
+          <form class="project-form" data-project-form>
+            <input type="hidden" name="index" value="">
+            <label>Project title<input name="title" required placeholder="DHCP-managed local network"></label>
+            <div class="form-row"><label>Categories <span class="field-hint">type one and press Enter</span><div class="choice-picker" data-category-picker></div><input class="choice-entry" data-category-entry placeholder="Add a category"></label><label>Year <span class="field-hint">optional</span><input name="year" placeholder="2025"></label></div>
+            <label>Short label<input name="label" required placeholder="Network infrastructure"></label>
+            <label>Description<textarea name="description" required rows="4" placeholder="What did you build, and why did it matter?"></textarea></label>
+            <div class="form-row"><label>Image path or URL<input name="image" placeholder="assets/projects/robot-arm.jpg"></label><label>Accent<select name="accent"><option value="atlas">Green</option><option value="signal">Coral</option><option value="field">Lilac</option><option value="northstar">Yellow</option></select></label></div>
+            <div class="photo-field">
+              <label>Upload a project photo <span class="field-hint">JPG, PNG, or WebP · automatically resized</span><input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <small class="current-image" data-current-image>No photo attached</small>
+              <img class="photo-preview" data-image-preview alt="Project photo preview" hidden>
+              <label class="remove-image"><input name="removeImage" type="checkbox"> Remove current photo</label>
+            </div>
+            <label>Tags <span class="field-hint">type one and press Enter</span><div class="choice-picker" data-tag-picker></div><input class="choice-entry" data-tag-entry placeholder="Add a tag"></label>
+            <label>External links <span class="field-hint">one per line: Label | URL</span><textarea name="resources" rows="4" placeholder="Repository | https://github.com/your-name/project&#10;Documentation | https://example.com/docs&#10;Demo video | https://youtube.com/watch?v=..."></textarea></label>
+            <div class="pdf-field"><label>Project PDF <span class="field-hint">PDF only, max 20 MB</span><input name="pdf" type="file" accept="application/pdf,.pdf"></label><small class="current-pdf" data-current-pdf>No PDF attached</small><label class="remove-pdf"><input name="removePdf" type="checkbox"> Remove current PDF</label></div>
+            <label>Project URL <span class="field-hint">opens in a new tab</span><input name="link" value="#contact" placeholder="https://github.com/..."></label>
+            <div class="form-actions"><button class="button" type="submit">Save project <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <div class="editor-list" data-editor-list><p class="editor-empty">Your projects will appear here.</p></div>
+        </div>
+        <div class="category-manager">
+          <div><p class="eyebrow">Work categories</p><h3>Manage filter categories</h3><p class="section-note">Rename a category to update every matching project. Delete only categories that are not being used.</p></div>
+          <form class="category-form" data-category-form><input name="category" required placeholder="robotics"><button class="button button-small" type="submit">Add category <span aria-hidden="true">+</span></button></form>
+          <div class="category-list" data-category-list></div>
+        </div>
+        </div>
+        <div class="editor-panel" data-editor-panel="experience">
+          <div class="editor-layout">
+            <form class="project-form" data-experience-form>
+              <input type="hidden" name="index" value="">
+              <div class="form-row"><label>Date range<input name="date" required placeholder="2024 - now"></label><label>Company<input name="company" required placeholder="Company name"></label></div>
+              <label>Role title<input name="title" required placeholder="Mechatronics Engineer"></label>
+              <label>Description<textarea name="description" required rows="5" placeholder="What did you build, and what changed because of it?"></textarea></label>
+              <label>Tags <span class="field-hint">separate with commas</span><input name="tags" placeholder="Embedded systems, CAD, Automation"></label>
+              <div class="form-actions"><button class="button" type="submit">Save experience <span aria-hidden="true">↗</span></button></div>
+            </form>
+            <div class="editor-list" data-experience-editor-list></div>
+          </div>
+        </div>
+    </main>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>
