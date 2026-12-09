@@ -61,8 +61,8 @@ export const projectCatalog = [
     "link": "https://github.com/Themika/22034-Into-The-Deep",
     "title": "FTC Competition Robots",
     "crop": {
-      "x": 71.1,
-      "y": 57.2,
+      "x": 52,
+      "y": 23.5,
       "zoom": 1
     }
   },

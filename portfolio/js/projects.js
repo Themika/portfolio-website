@@ -34,19 +34,12 @@ function renderFilters() {
   `).join('');
 }
 
-// Position and zoom chosen in the local editor.
-function cropStyle({ x = 50, y = 50, zoom = 1 } = {}) {
-  const position = `${Number(x)}% ${Number(y)}%`;
-  return `object-position: ${position}; background-position: ${position}; transform-origin: ${position}; transform: scale(${Number(zoom)});`;
-}
-
 function projectTemplate(project, index) {
   const imageClass = project.image ? 'has-image' : '';
-  const photo = project.image ? `<span class="card-photo" style="background-image: url('${project.image}'); ${cropStyle(project.crop)}"></span>` : '';
+  const imageStyle = project.image ? ` style="background-image: url('${project.image}')"` : '';
   return `
     <article class="project-card reveal" style="--delay: ${index * 80}ms">
-      <a class="project-visual ${project.accent} ${imageClass}" href="#project-modal" data-project-index="${projects.indexOf(project)}" aria-label="View ${project.title} project">
-        ${photo}
+      <a class="project-visual ${project.accent} ${imageClass}"${imageStyle} href="#project-modal" data-project-index="${projects.indexOf(project)}" aria-label="View ${project.title} project">
         <div class="visual-window"><span>PROJECT / ${String(projects.indexOf(project) + 1).padStart(2, '0')}</span></div>
         <div class="visual-content"><strong>${project.title}</strong><small>${project.label}</small><div class="visual-lines"><i></i><i></i><i></i></div></div>
         <span class="project-arrow">↗</span>
@@ -55,6 +48,38 @@ function projectTemplate(project, index) {
       <p class="project-description">${project.description}</p>
       <div class="tag-list">${projectCategories(project).map(category => `<span class="category-tag">${categoryLabel(category)}</span>`).join('')}${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
     </article>`;
+}
+
+/*
+  Image framing tool.
+  Open the site with ?adjust on the end of the URL (for example
+  https://themika.github.io/portfolio-website/?adjust), open a project,
+  and drag the sliders. Copy the line shown under the sliders into that
+  project in project-catalog.js.
+*/
+function addAdjustTools(project) {
+  const img = modalVisual.querySelector('img');
+  if (!img) return;
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(0,0,0,.8);color:#fff;padding:8px 10px;font:12px sans-serif;border-radius:6px;display:grid;gap:4px;';
+  panel.innerHTML = `
+    <label>Zoom <input data-z type="range" min="1" max="3" step="0.05" value="${project.imageZoom || 1}"></label>
+    <label>X <input data-x type="range" min="0" max="100" value="${project.imageX ?? 50}"></label>
+    <label>Y <input data-y type="range" min="0" max="100" value="${project.imageY ?? 50}"></label>
+    <code data-out></code>`;
+  modalVisual.style.position = 'relative';
+  modalVisual.appendChild(panel);
+  const update = () => {
+    const z = panel.querySelector('[data-z]').value;
+    const x = panel.querySelector('[data-x]').value;
+    const y = panel.querySelector('[data-y]').value;
+    img.style.objectPosition = `${x}% ${y}%`;
+    img.style.transformOrigin = `${x}% ${y}%`;
+    img.style.transform = `scale(${z})`;
+    panel.querySelector('[data-out]').textContent = `imageZoom: ${z}, imageX: ${x}, imageY: ${y},`;
+  };
+  panel.addEventListener('input', update);
+  update();
 }
 
 function openProjectModal(project) {
@@ -74,9 +99,17 @@ function openProjectModal(project) {
   modalLink.hidden = !hasExternalProjectLink;
   modalLink.href = hasExternalProjectLink ? project.link : '#';
   modalVisual.className = `modal-visual ${project.accent} ${project.image ? 'has-image' : ''}`;
+
+  const zoom = project.imageZoom || 1;
+  const posX = project.imageX ?? 50;
+  const posY = project.imageY ?? 50;
+  modalVisual.style.overflow = 'hidden';
   modalVisual.innerHTML = project.image
-    ? `<img src="${project.image}" alt="${project.imageAlt || project.title}" style="${cropStyle(project.crop)}" />`
+    ? `<img src="${project.image}" alt="${project.imageAlt || project.title}" style="width:100%;height:100%;object-fit:cover;object-position:${posX}% ${posY}%;transform:scale(${zoom});transform-origin:${posX}% ${posY}%;" />`
     : `<div class="modal-fallback"><span>Selected work</span><strong>${project.title}</strong><i>✦</i></div>`;
+
+  if (project.image && new URLSearchParams(location.search).has('adjust')) addAdjustTools(project);
+
   projectModal.classList.add('is-open');
   projectModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
@@ -113,7 +146,7 @@ export function renderProjects(filter = 'all') {
   const filtered = filter === 'all' ? projects : projects.filter(project => projectCategories(project).includes(filter));
   projectGrid.innerHTML = filtered.length
     ? filtered.map(projectTemplate).join('')
-    : `<div class="projects-empty"><p class="eyebrow">${projects.length ? 'More work coming soon' : 'Your project showcase starts here'}</p><h3>${projects.length ? 'No projects in this category yet.' : 'Add a project to bring this space to life.'}</h3><p>${projects.length ? 'Choose another category to explore the work.' : 'Share what you built, the challenge behind it, and what you learned along the way.'}</p></div>`;
+    : `<div class="projects-empty"><p class="eyebrow">${projects.length ? 'More work coming soon' : 'Your project showcase starts here'}</p><h3>${projects.length ? 'No projects in this category yet.' : 'Add a project to bring this space to life.'}</h3><p>${projects.length ? 'Choose another category to explore the work.' : 'Share what you built, the challenge behind it, and what you learned along the way. Use “Add a project” to get started.'}</p></div>`;
   requestAnimationFrame(() => projectGrid.querySelectorAll('.reveal').forEach(card => card.classList.add('is-visible')));
 }
 
